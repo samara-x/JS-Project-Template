@@ -29,9 +29,26 @@ const createNewTodoItemElement = (task, index) => {
     newTodoTaskTextElement.classList.add("complete");
 }  
 
+    // Apply a CSS class to the important items
+    if (todoTasksImportant[index] == true) {
+        newTodoTaskTextElement.classList.add("important");
+        newTodoTaskTextElement.innerText = "❗" + newTodoTaskTextElement.innerText;
+}
+
     // Create a <li> element to contain the paragraph
     const newTodoTaskElement = document.createElement("li");
     newTodoTaskElement.appendChild(newTodoTaskTextElement);
+
+
+// Adding a button to mark each item as important
+const importantButtonElement = document.createElement("input");
+importantButtonElement.type = "button";
+importantButtonElement.value = "Important";
+importantButtonElement.onclick = function () {
+    toggleImportant(index);
+};
+
+newTodoTaskElement.appendChild(importantButtonElement);
 
 // Adding a button to mark each item as complete
 const completeButtonElement = document.createElement("input");
@@ -42,6 +59,10 @@ completeButtonElement.onclick = function () {
 };
     newTodoTaskElement.appendChild(completeButtonElement);
     return newTodoTaskElement;
+};
+const toggleImportant = (index) => {
+    todoTasksImportant [index] = !todoTasksImportant [index];
+    updateTodoList();
 };
 
 const toggleComplete = (index) => {
@@ -57,6 +78,7 @@ updateTodoList();
 
 let todoTasks = ["Stretch", "Get Groceries"];
 let todoTasksStatus = [false, true];
+let todoTasksImportant = [false, false];
 
 const todoList = document.getElementById("todo-list");
 for (const [index, task] of todoTasks.entries()) {

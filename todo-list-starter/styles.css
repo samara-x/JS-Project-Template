@@ -49,6 +49,10 @@ input[type="button"] {
     color: #fff;
 }
 
+.important {
+    font-weight: bold;
+}
+
 .complete {
     text-decoration: line-through;
 }
