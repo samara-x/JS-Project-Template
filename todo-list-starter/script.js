@@ -37,8 +37,10 @@ const createNewTodoItemElement = (task, index) => {
 
     // Create a <li> element to contain the paragraph
     const newTodoTaskElement = document.createElement("li");
+    newTodoTaskElement.classList.add("todo-item");
     newTodoTaskElement.appendChild(newTodoTaskTextElement);
 
+    const buttonGroupElement = document.createElement("div");
 
 // Adding a button to mark each item as important
 const importantButtonElement = document.createElement("input");
@@ -47,8 +49,7 @@ importantButtonElement.value = "Important";
 importantButtonElement.onclick = function () {
     toggleImportant(index);
 };
-
-newTodoTaskElement.appendChild(importantButtonElement);
+buttonGroupElement.appendChild(importantButtonElement);
 
 // Adding a button to mark each item as complete
 const completeButtonElement = document.createElement("input");
@@ -57,7 +58,9 @@ completeButtonElement.value = "Completed";
 completeButtonElement.onclick = function () {
     toggleComplete(index);
 };
-    newTodoTaskElement.appendChild(completeButtonElement);
+buttonGroupElement.appendChild(completeButtonElement);
+newTodoTaskElement.appendChild(buttonGroupElement);
+
     return newTodoTaskElement;
 };
 const toggleImportant = (index) => {
@@ -76,13 +79,24 @@ const toggleComplete = (index) => {
 updateTodoList();
 };
 
-let todoTasks = ["Stretch", "Get Groceries"];
+//let todoTasks = ["Stretch", "Get Groceries"];
 let todoTasksStatus = [false, true];
 let todoTasksImportant = [false, false];
 
+// This is new changing it to an empty array if it doesnt work comment out and add back in the above todo task
+let todoTasks = [
+{
+    title: "Stretch", status: false, important: false},
+{   
+    title: "Get Groceries", status: true, important: false}
+];
 const todoList = document.getElementById("todo-list");
 for (const [index, task] of todoTasks.entries()) {
     const newTodoTaskElement = createNewTodoItemElement(task, index);
     // Add the <li> element to the list
     todoList.appendChild(newTodoTaskElement);
 }
+
+
+
+// 
