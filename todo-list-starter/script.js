@@ -22,7 +22,7 @@ const updateTodoList = () => {
 const createNewTodoItemElement = (task, index) => {
     // Create a <p> element to store the task description
     const newTodoTaskTextElement = document.createElement("p");
-    newTodoTaskTextElement.innerText = task;
+    newTodoTaskTextElement.innerText = task.title;
 
     // Apply a CSS class to the completed items
     if (todoTasksStatus[index] == true) {
@@ -96,7 +96,3 @@ for (const [index, task] of todoTasks.entries()) {
     // Add the <li> element to the list
     todoList.appendChild(newTodoTaskElement);
 }
-
-
-
-// 
